@@ -48,21 +48,38 @@ public class PayPalService {
             post.addHeader("Content-Type", "application/json");
             post.addHeader("Accept", "application/json");
 
-            String jsonBody = """
-                {
-                  "intent": "CAPTURE",
-                  "purchase_units": [{
-                    "amount": {
-                      "currency_code": "USD",
-                      "value": "10.00"
+            String jsonBodySpringMVC = """
+                    {
+                      "intent": "CAPTURE",
+                      "purchase_units": [{
+                        "amount": {
+                          "currency_code": "USD",
+                          "value": "10.00"
+                        }
+                      }],
+                      "application_context": {
+                        "return_url": "http://localhost:8080/spring-mvc-6/paypal/success",
+                        "cancel_url": "http://localhost:8080/spring-mvc-6/paypal/cancel"
+                      }
                     }
-                  }],
-                  "application_context": {
-                    "return_url": "http://localhost:8080/paypal/success",
-                    "cancel_url": "http://localhost:8080/paypal/cancel"
-                  }
-                }
-                """;
+                    """;
+            String jsonBodyReact = """
+                    {
+                      "intent": "CAPTURE",
+                      "purchase_units": [{
+                        "amount": {
+                          "currency_code": "USD",
+                          "value": "10.00"
+                        }
+                      }],
+                      "application_context": {
+                        "return_url": "http://localhost:8080/paypal/success",
+                        "cancel_url": "http://localhost:8080/paypal/cancel"
+                      }
+                    }
+                    """;
+            
+            String jsonBody = jsonBodySpringMVC;
 
             post.setEntity(new StringEntity(jsonBody, ContentType.APPLICATION_JSON));
 
